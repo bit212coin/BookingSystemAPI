@@ -5,6 +5,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllers();
 
+// ================= DI =================
 builder.Services.AddScoped<UsersDataAccess>();
 builder.Services.AddScoped<UsersBusiness>();
 
@@ -23,6 +24,7 @@ builder.Services.AddScoped<BookingsBusiness>();
 builder.Services.AddScoped<HotelAmenitiesDataAccess>();
 builder.Services.AddScoped<HotelAmenitiesBusiness>();
 
+// ================= SWAGGER =================
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
@@ -38,12 +40,6 @@ app.UseHttpsRedirection();
 
 app.UseAuthorization();
 
-app.MapControllers();
-
-app.Run();
-
-app.UseHttpsRedirection();
-app.UseAuthorization();
 app.MapControllers();
 
 app.Run();

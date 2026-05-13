@@ -74,7 +74,6 @@ C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\static
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\staticwebassets.development.json
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\staticwebassets.build.endpoints.json
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\swae.build.ex.cache
-C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingS.192BDF18.Up2Date
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.dll
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\refint\BookingSystemApi.dll
@@ -82,3 +81,4 @@ C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\Bookin
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.genruntimeconfig.cache
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\ref\BookingSystemApi.dll
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.sourcelink.json
+C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

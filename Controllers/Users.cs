@@ -1,6 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using System.Collections.Generic;
 using BookingBusinessLayer;
+using BookingDataAccessLayer;
 
 namespace BookingAPI.Controllers
 {
@@ -8,66 +8,73 @@ namespace BookingAPI.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        private readonly UsersBusiness _business;
+        private readonly UsersBusiness _usersBusiness;
 
-        public UsersController(UsersBusiness business)
+        public UsersController(UsersBusiness usersBusiness)
         {
-            _business = business;
+            _usersBusiness = usersBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
-        public ActionResult<List<BookingDataAccessLayer.UserDTO>> GetAll()
+        public ActionResult<IEnumerable<UserDTO>> GetAllUsers()
         {
-            return Ok(_business.GetAllUsers());
+            var users = _usersBusiness.GetAllUsers();
+
+            if (users == null || !users.Any())
+                return NotFound("No users found.");
+
+            return Ok(users);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
-        public ActionResult<BookingDataAccessLayer.UserDTO> GetById(int id)
+        public ActionResult<UserDTO> GetUserById(int id)
         {
-            var user = _business.GetUserById(id);
+            var user = _usersBusiness.GetUserById(id);
 
             if (user == null)
-                return NotFound("User not found");
+                return NotFound("User not found.");
 
             return Ok(user);
         }
 
-        // ================= ADD =================
         [HttpPost]
-        public ActionResult Add(BookingDataAccessLayer.UserDTO user)
+        public ActionResult AddUser(UserDTO user)
         {
-            var result = _business.AddUser(user);
+            int newUserId = _usersBusiness.AddUser(user);
 
-            if (result <= 0)
-                return BadRequest("Invalid user data");
+            if (newUserId <= 0)
+                return BadRequest("Failed to add user.");
 
-            return Ok(new { message = "User added successfully" });
+            return Ok(new
+            {
+                Message = "User added successfully",
+                UserId = newUserId
+            });
         }
 
-        // ================= UPDATE =================
-        [HttpPut]
-        public ActionResult Update(BookingDataAccessLayer.UserDTO user)
+        [HttpPut("{id}")]
+        public ActionResult UpdateUser(int id, UserDTO user)
         {
-            var result = _business.UpdateUser(user);
+            if (id != user.UserId)
+                return BadRequest("ID mismatch.");
+
+            int result = _usersBusiness.UpdateUser(user);
 
             if (result <= 0)
-                return BadRequest("Update failed");
+                return BadRequest("Failed to update user.");
 
-            return Ok(new { message = "User updated successfully" });
+            return Ok("User updated successfully.");
         }
 
-        // ================= DELETE =================
         [HttpDelete("{id}")]
-        public ActionResult Delete(int id)
+        public ActionResult DeleteUser(int id)
         {
-            var result = _business.DeleteUser(id);
+            int result = _usersBusiness.DeleteUser(id);
 
             if (result <= 0)
-                return BadRequest("Delete failed");
+                return BadRequest("Failed to delete user.");
 
-            return Ok(new { message = "User deleted successfully" });
+            return Ok("User deleted successfully.");
         }
     }
 }
