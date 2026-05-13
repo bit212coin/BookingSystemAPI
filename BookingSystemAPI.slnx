@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="../BookingBusinessLayer/BookingBusinessLayer.csproj" />
+  <Project Path="../BookingDataAccessLayer/BookingDataAccessLayer.csproj" />
+  <Project Path="WebApplication2/BookingSystemApi.csproj" Id="1b373922-c56e-4808-af85-5730531ff9c2" />
+</Solution>
