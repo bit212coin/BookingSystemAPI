@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _business = business;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<HotelAmenityDTO>> GetAll()
         {
@@ -24,7 +23,6 @@ namespace BookingAPI.Controllers
             return Ok(result);
         }
 
-        // ================= ADD =================
         [HttpPost]
         public ActionResult Add([FromBody] HotelAmenityDTO item)
         {
@@ -43,7 +41,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= DELETE =================
         [HttpDelete("{hotelId}/{amenityId}")]
         public ActionResult Delete(int hotelId, int amenityId)
         {

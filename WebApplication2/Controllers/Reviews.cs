@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _reviewsBusiness = reviewsBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<ReviewDTO>> GetAllReviews()
         {
@@ -25,7 +24,6 @@ namespace BookingAPI.Controllers
             return Ok(reviews);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<ReviewDTO> GetReviewById(int id)
         {
@@ -37,7 +35,6 @@ namespace BookingAPI.Controllers
             return Ok(review);
         }
 
-        // ================= ADD REVIEW =================
         [HttpPost]
         public ActionResult AddReview(ReviewDTO review)
         {
@@ -53,7 +50,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE REVIEW =================
         [HttpPut]
         public ActionResult UpdateReview(ReviewDTO review)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Review updated successfully");
         }
 
-        // ================= DELETE REVIEW =================
         [HttpDelete("{id}")]
         public ActionResult DeleteReview(int id)
         {
@@ -77,7 +72,6 @@ namespace BookingAPI.Controllers
             return Ok("Review deleted successfully");
         }
 
-        // ================= GET HOTEL AVERAGE RATING =================
         [HttpGet("AverageRating/{hotelId}")]
         public ActionResult GetHotelAverageRating(int hotelId)
         {

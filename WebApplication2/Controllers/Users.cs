@@ -15,7 +15,6 @@ namespace BookingAPI.Controllers
             _usersBusiness = usersBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<IEnumerable<UserDTO>> GetAllUsers()
         {
@@ -27,7 +26,6 @@ namespace BookingAPI.Controllers
             return Ok(users);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<UserDTO> GetUserById(int id)
         {
@@ -39,7 +37,6 @@ namespace BookingAPI.Controllers
             return Ok(user);
         }
 
-        // ================= ADD USER =================
         [HttpPost]
         public ActionResult AddUser(UserDTO user)
         {
@@ -55,7 +52,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE USER =================
         [HttpPut("{id}")]
         public ActionResult UpdateUser(int id, UserDTO user)
         {
@@ -70,7 +66,6 @@ namespace BookingAPI.Controllers
             return Ok("User updated successfully.");
         }
 
-        // ================= DELETE USER =================
         [HttpDelete("{id}")]
         public ActionResult DeleteUser(int id)
         {

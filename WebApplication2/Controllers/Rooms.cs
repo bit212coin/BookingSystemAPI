@@ -15,7 +15,6 @@ namespace BookingAPI.Controllers
             _roomsBusiness = roomsBusiness;
         }
 
-        // ================= GET ALL ROOMS =================
         [HttpGet]
         public IActionResult GetAllRooms()
         {
@@ -23,7 +22,6 @@ namespace BookingAPI.Controllers
             return Ok(rooms);
         }
 
-        // ================= GET ROOM BY ID =================
         [HttpGet("{id}")]
         public IActionResult GetRoomById(int id)
         {
@@ -35,7 +33,6 @@ namespace BookingAPI.Controllers
             return Ok(room);
         }
 
-        // ================= ADD ROOM =================
         [HttpPost]
         public IActionResult AddRoom([FromBody] RoomDTO room)
         {
@@ -50,7 +47,6 @@ namespace BookingAPI.Controllers
             return Ok("Room added successfully");
         }
 
-        // ================= UPDATE ROOM =================
         [HttpPut("{id}")]
         public IActionResult UpdateRoom(int id, [FromBody] RoomDTO room)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Room updated successfully");
         }
 
-        // ================= DELETE ROOM =================
         [HttpDelete("{id}")]
         public IActionResult DeleteRoom(int id)
         {

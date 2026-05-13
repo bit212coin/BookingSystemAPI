@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _rolesBusiness = rolesBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<RoleDTO>> GetAllRoles()
         {
@@ -25,7 +24,6 @@ namespace BookingAPI.Controllers
             return Ok(roles);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<RoleDTO> GetRoleById(int id)
         {
@@ -37,7 +35,6 @@ namespace BookingAPI.Controllers
             return Ok(role);
         }
 
-        // ================= ADD ROLE =================
         [HttpPost]
         public ActionResult AddRole(RoleDTO role)
         {
@@ -53,7 +50,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE ROLE =================
         [HttpPut]
         public ActionResult UpdateRole(RoleDTO role)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Role updated successfully");
         }
 
-        // ================= DELETE ROLE =================
         [HttpDelete("{id}")]
         public ActionResult DeleteRole(int id)
         {

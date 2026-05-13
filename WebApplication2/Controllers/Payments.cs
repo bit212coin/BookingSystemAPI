@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _paymentsBusiness = paymentsBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<PaymentDTO>> GetAllPayments()
         {
@@ -25,7 +24,6 @@ namespace BookingAPI.Controllers
             return Ok(payments);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<PaymentDTO> GetPaymentById(int id)
         {
@@ -37,7 +35,6 @@ namespace BookingAPI.Controllers
             return Ok(payment);
         }
 
-        // ================= ADD PAYMENT =================
         [HttpPost]
         public ActionResult AddPayment(PaymentDTO payment)
         {
@@ -53,7 +50,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE PAYMENT =================
         [HttpPut]
         public ActionResult UpdatePayment(PaymentDTO payment)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Payment updated successfully");
         }
 
-        // ================= DELETE PAYMENT =================
         [HttpDelete("{id}")]
         public ActionResult DeletePayment(int id)
         {
@@ -77,7 +72,6 @@ namespace BookingAPI.Controllers
             return Ok("Payment deleted successfully");
         }
 
-        // ================= CONFIRM PAYMENT =================
         [HttpPut("Confirm")]
         public ActionResult ConfirmPayment(PaymentDTO payment)
         {
@@ -89,7 +83,6 @@ namespace BookingAPI.Controllers
             return Ok(result);
         }
 
-        // ================= FAIL PAYMENT =================
         [HttpPut("Fail")]
         public ActionResult FailPayment(PaymentDTO payment)
         {

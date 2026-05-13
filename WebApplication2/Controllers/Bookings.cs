@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _business = business;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<BookingDTO>> GetAllBookings()
         {
@@ -24,7 +23,6 @@ namespace BookingAPI.Controllers
             return Ok(bookings);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<BookingDTO> GetBookingById(int id)
         {
@@ -36,7 +34,6 @@ namespace BookingAPI.Controllers
             return Ok(booking);
         }
 
-        // ================= ADD BOOKING =================
         [HttpPost]
         public ActionResult AddBooking([FromBody] BookingDTO booking)
         {
@@ -55,7 +52,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE BOOKING =================
         [HttpPut]
         public ActionResult UpdateBooking([FromBody] BookingDTO booking)
         {
@@ -70,7 +66,6 @@ namespace BookingAPI.Controllers
             return Ok("Booking updated successfully");
         }
 
-        // ================= DELETE BOOKING =================
         [HttpDelete("{id}")]
         public ActionResult DeleteBooking(int id)
         {
@@ -82,7 +77,6 @@ namespace BookingAPI.Controllers
             return Ok("Booking deleted successfully");
         }
 
-        // ================= CONFIRM BOOKING =================
         [HttpPut("confirm")]
         public ActionResult ConfirmBooking([FromBody] BookingDTO booking)
         {
@@ -94,7 +88,6 @@ namespace BookingAPI.Controllers
             return Ok("Booking confirmed successfully");
         }
 
-        // ================= CANCEL BOOKING =================
         [HttpPut("cancel")]
         public ActionResult CancelBooking([FromBody] BookingDTO booking)
         {

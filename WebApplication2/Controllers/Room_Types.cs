@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _roomTypesBusiness = roomTypesBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<RoomTypeDTO>> GetAllRoomTypes()
         {
@@ -25,7 +24,6 @@ namespace BookingAPI.Controllers
             return Ok(roomTypes);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<RoomTypeDTO> GetRoomTypeById(int id)
         {
@@ -37,7 +35,6 @@ namespace BookingAPI.Controllers
             return Ok(roomType);
         }
 
-        // ================= ADD =================
         [HttpPost]
         public ActionResult AddRoomType(RoomTypeDTO type)
         {
@@ -53,7 +50,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE =================
         [HttpPut]
         public ActionResult UpdateRoomType(RoomTypeDTO type)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Room Type updated successfully");
         }
 
-        // ================= DELETE =================
         [HttpDelete("{id}")]
         public ActionResult DeleteRoomType(int id)
         {
@@ -77,7 +72,6 @@ namespace BookingAPI.Controllers
             return Ok("Room Type deleted successfully");
         }
 
-        // ================= CALCULATE PRICE =================
         [HttpGet("CalculatePrice")]
         public ActionResult CalculatePrice(int roomTypeId, int numberOfNights)
         {

@@ -81,3 +81,4 @@ C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\refint
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.pdb
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.genruntimeconfig.cache
 C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\ref\BookingSystemApi.dll
+C:\Users\a\source\repos\BookingSystemAPI\WebApplication2\obj\Debug\net8.0\BookingSystemApi.sourcelink.json

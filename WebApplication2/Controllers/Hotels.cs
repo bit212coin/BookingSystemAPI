@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _hotelsBusiness = hotelsBusiness;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<HotelDTO>> GetAllHotels()
         {
@@ -25,7 +24,6 @@ namespace BookingAPI.Controllers
             return Ok(hotels);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<HotelDTO> GetHotelById(int id)
         {
@@ -37,7 +35,6 @@ namespace BookingAPI.Controllers
             return Ok(hotel);
         }
 
-        // ================= ADD HOTEL =================
         [HttpPost]
         public ActionResult AddHotel(HotelDTO hotel)
         {
@@ -53,7 +50,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE HOTEL =================
         [HttpPut]
         public ActionResult UpdateHotel(HotelDTO hotel)
         {
@@ -65,7 +61,6 @@ namespace BookingAPI.Controllers
             return Ok("Hotel updated successfully");
         }
 
-        // ================= DELETE HOTEL =================
         [HttpDelete("{id}")]
         public ActionResult DeleteHotel(int id)
         {
@@ -77,7 +72,6 @@ namespace BookingAPI.Controllers
             return Ok("Hotel deleted successfully");
         }
 
-        // ================= CHECK LUXURY HOTEL =================
         [HttpGet("IsLuxury/{id}")]
         public ActionResult IsLuxuryHotel(int id)
         {
@@ -96,7 +90,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE STAR RATING =================
         [HttpPut("UpdateRating")]
         public ActionResult UpdateStarRating(int hotelId, int newRating)
         {

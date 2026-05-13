@@ -16,7 +16,6 @@ namespace BookingAPI.Controllers
             _business = business;
         }
 
-        // ================= GET ALL =================
         [HttpGet]
         public ActionResult<List<CityDTO>> GetAllCities()
         {
@@ -24,7 +23,6 @@ namespace BookingAPI.Controllers
             return Ok(cities);
         }
 
-        // ================= GET BY ID =================
         [HttpGet("{id}")]
         public ActionResult<CityDTO> GetCityById(int id)
         {
@@ -36,7 +34,6 @@ namespace BookingAPI.Controllers
             return Ok(city);
         }
 
-        // ================= ADD CITY =================
         [HttpPost]
         public ActionResult AddCity([FromBody] CityDTO city)
         {
@@ -55,7 +52,6 @@ namespace BookingAPI.Controllers
             });
         }
 
-        // ================= UPDATE CITY =================
         [HttpPut]
         public ActionResult UpdateCity([FromBody] CityDTO city)
         {
@@ -70,7 +66,6 @@ namespace BookingAPI.Controllers
             return Ok("City updated successfully");
         }
 
-        // ================= DELETE CITY =================
         [HttpDelete("{id}")]
         public ActionResult DeleteCity(int id)
         {
